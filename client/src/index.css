@@ -1,0 +1,133 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+:root {
+  /* PALETTE — Obsidian Luxury */
+  --bg-void: #060608;
+  /* near-black with a blue-black cast */
+  --bg-base: #0a0a0f;
+  /* primary page background */
+  --bg-surface: #111118;
+  /* cards, panels */
+  --bg-elevated: #18181f;
+  /* modals, dropdowns */
+  --bg-hover: #1e1e28;
+  /* hover states */
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  /* bumped from 0.06 */
+  --border-default: rgba(255, 255, 255, 0.12);
+  /* bumped from 0.10 */
+  --border-strong: rgba(255, 255, 255, 0.20);
+  /* bumped from 0.18 */
+
+  /* GOLD SYSTEM — warm, never garish */
+  --gold-dim: #7a6535;
+  /* very muted, backgrounds */
+  --gold-mid: #a8863c;
+  /* secondary accents */
+  --gold-base: #c9973e;
+  /* primary accent */
+  --gold-bright: #e8b84b;
+  /* highlights, hover */
+  --gold-shine: #f5d37a;
+  /* text on dark, glows */
+
+  /* DEPARTMENT PALETTE — desaturated, sophisticated */
+  --eng: #4a9ebb;
+  /* steel blue */
+  --eco: #5a9e6a;
+  /* forest green */
+  --mgt: #c49a3c;
+  /* warm amber */
+  --com: #b06080;
+  /* dusty rose */
+  --law: #8a6bb0;
+  /* muted violet */
+  --comm: #4a9898;
+  /* slate teal */
+  --sci: #d46b4c;
+  /* terra cotta / muted orange for Applied Sciences */
+
+  /* TYPOGRAPHY */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  /* editorial luxury */
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  /* agent IDs, data */
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  /* clean, legible */
+
+  /* TYPE SCALE - Bumped up slightly for legibility */
+  --text-xs: 0.75rem;
+  /* 12px (was 11px) */
+  --text-sm: 0.875rem;
+  /* 14px (was 13px) */
+  --text-base: 1rem;
+  /* 16px (was 15px) */
+  --text-md: 1.125rem;
+  /* 18px (was 17px) */
+  --text-lg: 1.313rem;
+  /* 21px */
+  --text-xl: 1.625rem;
+  /* 26px */
+  --text-2xl: 2.125rem;
+  /* 34px */
+  --text-3xl: 3rem;
+  /* 48px */
+  --text-hero: clamp(3.75rem, 8vw, 7rem);
+
+  /* SPACING — 4px base unit */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* RADIUS */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* SHADOW */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.6);
+  --shadow-gold: 0 0 40px rgba(201, 151, 62, 0.12);
+
+  /* MOTION */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+  --duration-reveal: 700ms;
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-base);
+    color: white;
+    /* Default text color */
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    /* Cormorant looks best thin */
+  }
+}
