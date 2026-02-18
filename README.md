@@ -1,4 +1,4 @@
-# Yggrasil
+# Yggdrasil
 > *The Digital Twin of Academic Knowledge for Birla Global University.*
 
 Yggdrasil is an intelligent, agent-based academic platform that reimagines the university experience. It provides students with specialized AI mentors for each of the 7 schools at BGU, wrapped in an immersive "Obsidian Luxury" interface that emphasizes depth, focus, and discovery.
