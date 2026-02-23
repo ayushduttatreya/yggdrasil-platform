@@ -1,14 +1,17 @@
 const { createClient } = require('redis');
 require('dotenv').config();
 
-const redisClient = createClient({
-    url: process.env.REDIS_URL
+const client = createClient({
+  url: process.env.REDIS_URL,
 });
 
-redisClient.on('error', (err) => console.log('Redis Client Error', err));
+client.on('error', err => console.error('Redis Error:', err.message));
 
-(async () => {
-    await redisClient.connect();
-})();
+async function connectRedis() {
+  if (!client.isOpen) {
+    await client.connect();
+    console.log('✅ Redis connected');
+  }
+}
 
-module.exports = redisClient;
+module.exports = { client, connectRedis };
