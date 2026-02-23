@@ -6,7 +6,7 @@ const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 const generateStream = async (systemInstruction, history, message, config = {}) => {
     try {
         const model = genAI.getGenerativeModel({
-            model: "gemini-1.5-pro",
+            model: "gemini-2.5-flash-lite",
             systemInstruction: systemInstruction
         });
 
