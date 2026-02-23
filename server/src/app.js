@@ -4,6 +4,7 @@ const authRoutes = require('./routes/auth.routes');
 const agentRoutes = require('./routes/agent.routes');
 const sessionRoutes = require('./routes/session.routes');
 const messageRoutes = require('./routes/message.routes'); // Handled within session routes?
+const {connectRedis}=require('./redis/client')
 // REST API Design says: POST /sessions/:id/messages
 // So messageRoutes should be mounted under /sessions/:id/messages in session routes? 
 // Or better: mount it in app.js as /sessions/:id/messages?
@@ -54,9 +55,17 @@ const PORT = process.env.PORT || 3001;
 
 // Only start checking DB and server if not in test mode/seed mode
 if (require.main === module) {
-    app.listen(PORT, () => {
-        console.log(`Server running on port ${PORT}`);
-    });
+    (async () => {
+        try {
+            await connectRedis();
+            app.listen(PORT, () => {
+                console.log(`Server running on port ${PORT}`);
+            });
+        } catch (err) {
+            console.error('Failed to start server:', err);
+            process.exit(1);
+        }
+    })();
 }
 
 module.exports = app;
